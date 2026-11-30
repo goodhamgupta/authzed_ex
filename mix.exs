@@ -1,7 +1,7 @@
 defmodule Authzed.MixProject do
   use Mix.Project
 
-  @version "1.8.1"
+  @version "1.9.0"
   @repo_url "https://github.com/goodhamgupta/authzed_ex/"
 
   def project do
@@ -32,10 +32,10 @@ defmodule Authzed.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
-      {:grpc, "~> 1.0"},
+      {:grpc, "~> 1.1"},
       {:protobuf, "~> 0.17.1"},
       # Default adapter for GRPC.Stub.connect/2
-      {:gun, "~> 2.4"},
+      {:gun, "~> 2.7"},
       {:ex_doc, ">= 0.0.0", only: :dev, runtime: false}
     ]
   end

@@ -478,6 +478,7 @@ defmodule Authzed.Api.V1.LookupResourcesRequest do
   field(:optional_limit, 6, type: :uint32, json_name: "optionalLimit", deprecated: false)
   field(:optional_cursor, 7, type: Authzed.Api.V1.Cursor, json_name: "optionalCursor")
   field(:with_debug, 8, type: :bool, json_name: "withDebug")
+  field(:optional_response_batch_size, 9, type: :uint32, json_name: "optionalResponseBatchSize")
 end
 
 defmodule Authzed.Api.V1.LookupResourcesResponse do
@@ -504,6 +505,42 @@ defmodule Authzed.Api.V1.LookupResourcesResponse do
   )
 
   field(:after_result_cursor, 5, type: Authzed.Api.V1.Cursor, json_name: "afterResultCursor")
+  field(:batched, 6, type: Authzed.Api.V1.LookupResourcesBatch)
+end
+
+defmodule Authzed.Api.V1.LookupResourcesBatch do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "authzed.api.v1.LookupResourcesBatch",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  field(:results, 1, repeated: true, type: Authzed.Api.V1.LookupResourcesResult)
+  field(:after_cursor, 2, type: Authzed.Api.V1.Cursor, json_name: "afterCursor")
+end
+
+defmodule Authzed.Api.V1.LookupResourcesResult do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "authzed.api.v1.LookupResourcesResult",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  field(:resource_object_id, 1, type: :string, json_name: "resourceObjectId")
+
+  field(:permissionship, 2,
+    type: Authzed.Api.V1.LookupPermissionship,
+    enum: true,
+    deprecated: false
+  )
+
+  field(:partial_caveat_info, 3,
+    type: Authzed.Api.V1.PartialCaveatInfo,
+    json_name: "partialCaveatInfo",
+    deprecated: false
+  )
 end
 
 defmodule Authzed.Api.V1.LookupSubjectsRequest do
